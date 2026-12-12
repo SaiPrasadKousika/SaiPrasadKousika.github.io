@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sai Prasad Kousika — Senior Software Engineer</title>
+  <meta name="description" content="Personal portfolio of Sai Prasad Kousika — Senior Software Engineer at Microsoft (Azure Data), specializing in C++, SQL Engine Internals, and Cloud Databases." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            midnight: '#060a13',
+            surface: '#0d1424',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Theme Variables & Base Styling
+       ========================================================================== */
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-card: rgba(255, 255, 255, 0.82);
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --accent-cyan: #0891b2;
+      --accent-indigo: #4f46e5;
+      --grid-color: rgba(15, 23, 42, 0.04);
+      --icon-stroke: rgba(15, 23, 42, 0.09);
+    }
+
+    html.dark {
+      --bg-primary: #060a13;
+      --bg-card: rgba(15, 23, 42, 0.62);
+      --border-subtle: rgba(148, 163, 184, 0.12);
+      --accent-cyan: #22d3ee;
+      --accent-indigo: #818cf8;
+      --grid-color: rgba(148, 163, 184, 0.045);
+      --icon-stroke: rgba(148, 163, 184, 0.11);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural grid overlay */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(34, 211, 238, 0.32);
+      box-shadow: 0 12px 36px -12px rgba(6, 182, 212, 0.15);
+    }
+
+    /* Floating Background SVG Icons */
+    .floating-icon {
+      position: absolute;
+      color: var(--icon-stroke);
+      pointer-events: none;
+      will-change: transform;
+      transition: color 0.35s ease;
+    }
+
+    @keyframes driftSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(0, -18px, 0) rotate(4deg); }
+    }
+
+    .drift-anim {
+      animation: driftSlow var(--dur, 12s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Timeline Active Node Pulse */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.7); opacity: 0; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    .node-pulse::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #22d3ee;
+      animation: pulseRing 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* Skill Pill Hover Glow */
+    .skill-pill {
+      transition: all 0.25s ease;
+    }
+    .skill-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
+      border-color: rgba(34, 211, 238, 0.5);
+    }
+
+    /* Active Nav Link */
+    .nav-link.active {
+      color: var(--accent-cyan);
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 dark:text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 relative">
+
+  <!-- ========================================================================
+       Interactive Background Layer (Canvas Network + Floating Parallax SVGs)
+       ======================================================================== -->
+  <div class="fixed inset-0 -z-20 bg-grid-pattern pointer-events-none"></div>
+  <div class="fixed inset-0 -z-20 pointer-events-none overflow-hidden">
+    <!-- Ambient Radial Glows -->
+    <div class="absolute -top-40 -left-40 w-[34rem] h-[34rem] rounded-full bg-cyan-500/10 dark:bg-cyan-500/10 blur-[120px]"></div>
+    <div class="absolute top-1/3 -right-40 w-[32rem] h-[32rem] rounded-full bg-indigo-500/10 dark:bg-indigo-500/12 blur-[120px]"></div>
+    <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] rounded-full bg-sky-500/5 dark:bg-cyan-600/8 blur-[110px]"></div>
+  </div>
+
+  <!-- Interactive Particle Network Canvas -->
+  <canvas id="bg-canvas" class="fixed inset-0 -z-10 pointer-events-none w-full h-full"></canvas>
+
+  <!-- Floating Domain SVG Icons (Parallax + Drift) -->
+  <div id="floating-icons-layer" class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+    <!-- Database Cylinder -->
+    <div class="floating-icon" data-speed="0.18" style="top: 12%; left: 7%;">
+      <svg class="w-12 h-12 drift-anim" style="--dur: 11s; --delay: 0s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+        <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+        <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+      </svg>
+    </div>
+    <!-- C++ Code Brackets -->
+    <div class="floating-icon" data-speed="0.28" style="top: 20%; right: 9%;">
+      <svg class="w-14 h-14 drift-anim" style="--dur: 13s; --delay: -2s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <polyline points="8 6 2 12 8 18"></polyline>
+        <polyline points="16 6 22 12 16 18"></polyline>
+        <line x1="13" y1="5" x2="11" y2="19"></line>
+      </svg>
+    </div>
+    <!-- Cloud Server -->
+    <div class="floating-icon" data-speed="0.14" style="top: 46%; left: 4%;">
+      <svg class="w-14 h-14 drift-anim" style="--dur: 14s; --delay: -4s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M17.5 19H7a5 5 0 0 1-.5-9.97A6 6 0 0 1 18.2 7.5 4.5 4.5 0 0 1 17.5 19Z"></path>
+      </svg>
+    </div>
+    <!-- Terminal Prompt -->
+    <div class="floating-icon" data-speed="0.24" style="top: 56%; right: 6%;">
+      <svg class="w-11 h-11 drift-anim" style="--dur: 10s; --delay: -1s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+        <polyline points="7 9 10 12 7 15"></polyline>
+        <line x1="12" y1="15" x2="17" y2="15"></line>
+      </svg>
+    </div>
+    <!-- AI Sparkles -->
+    <div class="floating-icon" data-speed="0.32" style="top: 76%; left: 10%;">
+      <svg class="w-11 h-11 drift-anim" style="--dur: 12s; --delay: -5s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+        <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"></path>
+      </svg>
+    </div>
+    <!-- Mobile App Outline -->
+    <div class="floating-icon" data-speed="0.2" style="top: 82%; right: 11%;">
+      <svg class="w-11 h-11 drift-anim" style="--dur: 15s; --delay: -3s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+        <line x1="11" y1="18" x2="13" y2="18"></line>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Top Live Scroll Progress Bar
+       ======================================================================== -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-sky-500 to-indigo-500 transition-[width] duration-75"></div>
+  </div>
+
+  <!-- ========================================================================
+       Sticky Glassmorphic Navigation Bar
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/70 dark:border-slate-800/70 bg-white/75 dark:bg-midnight/75 backdrop-blur-xl">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Initials -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 text-white font-mono font-semibold text-sm flex items-center justify-center shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          SPK
+        </span>
+        <span class="font-semibold tracking-tight text-slate-900 dark:text-white hidden sm:inline">
+          Sai Prasad Kousika
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-400">
+        <a href="#experience" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Experience</a>
+        <a href="#cove" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Cove App</a>
+        <a href="#achievements" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Achievements</a>
+        <a href="#education" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Education</a>
+        <a href="#skills" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Skills</a>
+        <a href="#contact" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Contact</a>
+      </div>
+
+      <!-- Right Controls: Theme Toggle + Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle Dark/Light Theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu"
+          class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200/70 dark:border-slate-800/70 bg-white/95 dark:bg-midnight/95 backdrop-blur-xl px-4 py-3 space-y-1">
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70">Experience</a>
+      <a href="#cove" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70">Cove App</a>
+      <a href="#achievements" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70">Achievements</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70">Education</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70">Skills</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- ======================================================================
+         1. HERO SECTION
+         ====================================================================== -->
+    <section class="pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <div class="max-w-3xl">
+        <!-- Location Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20 mb-6 reveal">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span>Bengaluru, Karnataka, India</span>
+        </div>
+
+        <!-- Name -->
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08] mb-5 reveal">
+          Sai Prasad Kousika
+        </h1>
+
+        <!-- Role / Subtitle -->
+        <p class="font-mono text-sm sm:text-base text-cyan-700 dark:text-cyan-400 font-medium mb-6 reveal">
+          Senior Software Engineer @ Microsoft (Azure Data) · C++ · SQL Engine · Cloud Databases · IIT Bombay
+        </p>
+
+        <!-- Short Intro -->
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-9 max-w-2xl reveal">
+          Building core SQL database engine systems in C++ at cloud scale. Over 7+ years across Microsoft, Salesforce, and Oracle, focused on database internals, query optimization, and reliability.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap items-center gap-3.5 reveal">
+          <a href="#experience"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-medium text-sm text-white bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 shadow-lg shadow-cyan-500/20 transition-all hover:-translate-y-0.5">
+            <span>Explore Work</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14m0 0 6-6m-6 6-6-6"></path>
+            </svg>
+          </a>
+
+          <a href="#cove"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-medium text-sm text-slate-800 dark:text-slate-100 glass-card hover:-translate-y-0.5">
+            <svg class="w-4 h-4 text-cyan-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+              <path d="M12 18h.01"></path>
+            </svg>
+            <span>Cove Android App</span>
+          </a>
+
+          <a href="mailto:saiprasad.iitb@gmail.com"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-medium text-sm text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700/80 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-10 6L2 7"></path>
+            </svg>
+            <span>Get in Touch</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Animated Impact Metrics Strip -->
+      <div class="mt-14 sm:mt-18 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4 reveal">
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <span class="counter" data-target="7" data-suffix="+">0</span>
+          </div>
+          <div class="text-xs font-semibold text-cyan-700 dark:text-cyan-400 mt-1">Years Experience</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Microsoft · Salesforce · Oracle</div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <span class="counter" data-target="4" data-suffix="B+">0</span>
+          </div>
+          <div class="text-xs font-semibold text-cyan-700 dark:text-cyan-400 mt-1">Weekly Executions</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Scalar UDF Inlining on Azure</div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <span class="counter" data-target="1000" data-suffix="x" data-comma="true">0</span>
+          </div>
+          <div class="text-xs font-semibold text-cyan-700 dark:text-cyan-400 mt-1">Max Query Speedup</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">SQL Engine Optimization</div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <span class="counter" data-target="20" data-suffix="TB+">0</span>
+          </div>
+          <div class="text-xs font-semibold text-cyan-700 dark:text-cyan-400 mt-1">Hyperscale Scale</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Online Index Build Reliability</div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5 col-span-2 sm:col-span-1">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            AIR <span class="counter" data-target="37" data-suffix="">0</span>
+          </div>
+          <div class="text-xs font-semibold text-cyan-700 dark:text-cyan-400 mt-1">GATE CS (2017)</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Out of 96,878 candidates</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. EXPERIENCE TIMELINE (Scroll-Filling Vertical Flow Line)
+         ====================================================================== -->
+    <section id="experience" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="mb-12 reveal">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Career Trajectory</span>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">Experience</h2>
+      </div>
+
+      <div id="timeline-container" class="relative pl-8 sm:pl-12">
+        <!-- Base Vertical Track -->
+        <div class="absolute left-3 sm:left-4 top-2 bottom-2 w-[2px] bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+        <!-- Animated Scroll-Filling Flow Line -->
+        <div id="timeline-progress" class="absolute left-3 sm:left-4 top-2 w-[2px] h-0 bg-gradient-to-b from-cyan-400 via-sky-500 to-indigo-500 rounded-full transition-[height] duration-100"></div>
+
+        <div class="space-y-8">
+          <!-- Role 1: Microsoft Senior SWE -->
+          <article class="relative reveal">
+            <div class="absolute -left-[26px] sm:-left-[38px] top-6 w-3.5 h-3.5 rounded-full bg-cyan-400 border-2 border-white dark:border-midnight node-pulse"></div>
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Senior Software Engineer</h3>
+                  <p class="text-sm font-semibold text-cyan-700 dark:text-cyan-400">Microsoft</p>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 w-fit">
+                  Nov 2024 – Present · Bengaluru, India
+                </span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                As a senior engineer in the Type System and Expression Service area, I drive collations, regex, intrinsic functions, and SQL language enhancements while guiding technical direction and design reviews for my team. I am also improving Online Index Build reliability for 20TB+ Hyperscale databases and building custom AI agents and workflows to accelerate engineering tasks.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-5">
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">C++</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Azure SQL</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Hyperscale (20TB+)</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Type System</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">AI Agents &amp; Workflows</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 2: Salesforce SMTS -->
+          <article class="relative reveal">
+            <div class="absolute -left-[26px] sm:-left-[38px] top-6 w-3.5 h-3.5 rounded-full bg-sky-400 border-2 border-white dark:border-midnight"></div>
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Senior Member of Technical Staff</h3>
+                  <p class="text-sm font-semibold text-cyan-700 dark:text-cyan-400">Salesforce</p>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 w-fit">
+                  Mar 2024 – Nov 2024 · Bengaluru, India
+                </span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Worked on the Conversation Storage Service within Salesforce Service Cloud, focusing on large-scale data migration reliability across cloud instances.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-5">
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Service Cloud</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Data Migrations</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Distributed Systems</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 3: Microsoft SWE II -->
+          <article class="relative reveal">
+            <div class="absolute -left-[26px] sm:-left-[38px] top-6 w-3.5 h-3.5 rounded-full bg-indigo-400 border-2 border-white dark:border-midnight"></div>
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Software Engineer II</h3>
+                  <p class="text-sm font-semibold text-cyan-700 dark:text-cyan-400">Microsoft</p>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 w-fit">
+                  Feb 2020 – Mar 2024 · Bengaluru, India
+                </span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Led Regular Expression support for T-SQL from design to delivery, solving complex engine-level challenges and earning the Azure Data Best Collaboration Award. Owned Scalar UDF Inlining, delivering up to 1,000x speedups across 4B+ weekly executions. Also extended Azure SQL Query Store for Parameter Sensitive Plan (MultiPlan) and served as an on-call (DRI) engineer for Azure SQL DB Performance.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-5">
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">T-SQL Regex</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Scalar UDF Inlining</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Query Store</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">MultiPlan</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Performance Engineering</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 4: Oracle MTS -->
+          <article class="relative reveal">
+            <div class="absolute -left-[26px] sm:-left-[38px] top-6 w-3.5 h-3.5 rounded-full bg-slate-400 dark:bg-slate-500 border-2 border-white dark:border-midnight"></div>
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Member of Technical Staff</h3>
+                  <p class="text-sm font-semibold text-cyan-700 dark:text-cyan-400">Oracle</p>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 w-fit">
+                  Jul 2019 – Jan 2020 · Bengaluru, India
+                </span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Worked on Oracle Data Integrator, focusing on data integration performance and modernizing core components of the ODI Studio platform.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-5">
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Oracle Data Integrator</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">E-LT Architecture</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">UI Modernization</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. HOBBY PROJECT SPOTLIGHT — COVE ANDROID APP
+         ====================================================================== -->
+    <section id="cove" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="mb-10 reveal">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Independent Build</span>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">Hobby Project Spotlight</h2>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden reveal">
+        <!-- Subtle Accent Glow -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/10 dark:bg-cyan-500/15 blur-3xl pointer-events-none"></div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-center relative">
+          <!-- Left: App Info -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 mb-4">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Independently Built Android App · Hobby Project</span>
+            </div>
+
+            <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+              Cove: Your Private Journal
+            </h3>
+
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mt-4">
+              A calm, privacy-first personal journal built for Android with an offline-first architecture so your thoughts stay strictly on your device.
+            </p>
+
+            <!-- Feature Pills -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-6">
+              <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 bg-slate-100/70 dark:bg-slate-900/60 px-3.5 py-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+                Offline-First Local Storage
+              </div>
+              <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 bg-slate-100/70 dark:bg-slate-900/60 px-3.5 py-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                AES-256-GCM Encryption
+              </div>
+              <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 bg-slate-100/70 dark:bg-slate-900/60 px-3.5 py-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                <span class="w-2 h-2 rounded-full bg-indigo-400 shrink-0"></span>
+                PIN &amp; Fingerprint Lock
+              </div>
+              <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 bg-slate-100/70 dark:bg-slate-900/60 px-3.5 py-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                <span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+                Customizable Daily Templates
+              </div>
+              <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 bg-slate-100/70 dark:bg-slate-900/60 px-3.5 py-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                <span class="w-2 h-2 rounded-full bg-teal-400 shrink-0"></span>
+                30-Day Goal Heatmaps
+              </div>
+              <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 bg-slate-100/70 dark:bg-slate-900/60 px-3.5 py-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                Mood Tracking
+              </div>
+            </div>
+
+            <!-- Google Play CTA -->
+            <div class="mt-8">
+              <a href="https://play.google.com/store/apps/details?id=app.cove.privatejournal"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-slate-900 dark:bg-white dark:text-slate-900 hover:opacity-90 shadow-lg transition-all hover:-translate-y-0.5">
+                <!-- Play Store Triangle SVG -->
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+                </svg>
+                <span>Get Cove on Google Play</span>
+                <svg class="w-4 h-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Phone Mockup Preview -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-full max-w-[290px] rounded-[2.2rem] p-3 bg-slate-900 dark:bg-slate-950 border-[3px] border-slate-700/80 shadow-2xl shadow-cyan-950/40">
+              <!-- Phone Inner Screen -->
+              <div class="rounded-[1.6rem] bg-slate-950 text-slate-100 p-4 border border-slate-800/80">
+                <!-- Status Bar -->
+                <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-3">
+                  <span>Cove</span>
+                  <span class="inline-flex items-center gap-1 text-emerald-400">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    AES-256
+                  </span>
+                </div>
+
+                <!-- Journal Entry Preview Card -->
+                <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3.5 mb-3.5">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-mono text-cyan-400">Today · Evening Reflection</span>
+                    <span id="mockup-mood-label" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">Calm</span>
+                  </div>
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    Wrapped up design reviews early. Quiet evening walk and 30 minutes of reading before bed.
+                  </p>
+                  <!-- Interactive Mood Selector -->
+                  <div class="flex items-center gap-1.5 mt-3 pt-2.5 border-t border-slate-800">
+                    <span class="text-[10px] text-slate-500 mr-1">Mood:</span>
+                    <button type="button" data-mood="Calm" class="mood-btn px-2 py-0.5 rounded-md text-[10px] bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition-colors">Calm</button>
+                    <button type="button" data-mood="Focused" class="mood-btn px-2 py-0.5 rounded-md text-[10px] bg-slate-800 text-slate-400 border border-transparent hover:border-slate-700 transition-colors">Focused</button>
+                    <button type="button" data-mood="Grateful" class="mood-btn px-2 py-0.5 rounded-md text-[10px] bg-slate-800 text-slate-400 border border-transparent hover:border-slate-700 transition-colors">Grateful</button>
+                  </div>
+                </div>
+
+                <!-- Interactive 30-Day Goal Heatmap -->
+                <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3.5">
+                  <div class="flex items-center justify-between mb-2.5">
+                    <span class="text-[11px] font-medium text-slate-200">30-Day Goal Heatmap</span>
+                    <span id="heatmap-streak" class="text-[10px] font-mono text-emerald-400">24/30 days</span>
+                  </div>
+                  <div id="cove-heatmap" class="grid grid-cols-10 gap-1.5" title="Click any cell to toggle">
+                    <!-- Populated via JS -->
+                  </div>
+                  <p class="text-[10px] text-slate-500 mt-2.5 text-center">Tap any day to preview tracking</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. ACHIEVEMENTS & RECOGNITION (Interactive Category Filter)
+         ====================================================================== -->
+    <section id="achievements" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Milestones</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">Achievements &amp; Recognition</h2>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-slate-200/70 dark:bg-slate-900/80 border border-slate-300/60 dark:border-slate-800 w-fit" role="tablist" aria-label="Filter achievements">
+          <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm">All</button>
+          <button type="button" data-filter="engineering" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Engineering</button>
+          <button type="button" data-filter="academic" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Academic</button>
+          <button type="button" data-filter="community" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Community</button>
+        </div>
+      </div>
+
+      <div id="achievements-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Card 1 -->
+        <article class="achievement-card glass-card rounded-2xl p-6 reveal" data-category="engineering">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Engineering</span>
+            <span class="text-xs font-mono text-slate-500">Microsoft</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">Azure Data Best Collaboration Award</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Recognized for leading and delivering T-SQL Regular Expression support across engineering and product teams.
+          </p>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="achievement-card glass-card rounded-2xl p-6 reveal" data-category="academic">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">Academic</span>
+            <span class="text-xs font-mono text-slate-500">2017</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">All India Rank 37 — GATE CS</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Ranked in the top 0.04% among 96,878 candidates nationwide in GATE Computer Science.
+          </p>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="achievement-card glass-card rounded-2xl p-6 reveal" data-category="academic">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">Academic</span>
+            <span class="text-xs font-mono text-slate-500">2016</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">ICON of CSE — RGUKT Nuzvid</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Awarded top student recognition in Computer Science &amp; Engineering for the 2015–16 academic year.
+          </p>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="achievement-card glass-card rounded-2xl p-6 reveal" data-category="engineering">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Engineering</span>
+            <span class="text-xs font-mono text-slate-500">2015</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">2nd Prize — Technostart'15 Hackathon</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Built and pitched a winning solution at the university-wide hackathon competition.
+          </p>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="achievement-card glass-card rounded-2xl p-6 reveal" data-category="academic">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">Academic</span>
+            <span class="text-xs font-mono text-slate-500">2012</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">University Silver Medal — IMO</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Recognized with a University Silver Medal in the International Mathematics Olympiad for problem-solving excellence.
+          </p>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="achievement-card glass-card rounded-2xl p-6 reveal" data-category="community">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Community</span>
+            <span class="text-xs font-mono text-slate-500">2014 – 2021</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">Community &amp; Volunteering</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Organized a team-level auction for the Microsoft Give Campaign (2021), volunteered with Youth for Seva Bengaluru (2019), and served as a certified Webcasting Volunteer for the Election Commission of India (2014).
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. EDUCATION & ACADEMIC RESEARCH
+         ====================================================================== -->
+    <section id="education" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="mb-10 reveal">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Foundations</span>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">Education &amp; Research</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- IIT Bombay -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7 reveal">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Indian Institute of Technology, Bombay</h3>
+              <p class="text-sm font-semibold text-cyan-700 dark:text-cyan-400 mt-0.5">M.Tech in Computer Science</p>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20 shrink-0">
+              CPI: 8.98
+            </span>
+          </div>
+          <p class="font-mono text-xs text-slate-500 dark:text-slate-400 mb-4">2017 – 2019 · Mumbai, India</p>
+          <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p>
+              <strong class="text-slate-900 dark:text-white font-semibold">Master's Thesis:</strong> Built cost-based query optimization rules on Apache Spark (with the PyroJ optimizer) to automatically rewrite recurring SQL queries using materialized views, advised by Prof. S. Sudarshan and Prof. Krithi Ramamritham.
+            </p>
+            <p>
+              <strong class="text-slate-900 dark:text-white font-semibold">Teaching &amp; Leadership:</strong> Teaching Assistant across 4 courses (Relational Database Implementation, Database &amp; Information Systems, Logics for CS, Computer Programming) and ISCP Student Companion &amp; Web Nominee.
+            </p>
+          </div>
+        </div>
+
+        <!-- RGUKT Nuzvid -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7 reveal">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">RGUKT Nuzvid</h3>
+              <p class="text-sm font-semibold text-cyan-700 dark:text-cyan-400 mt-0.5">B.Tech in Computer Science</p>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 shrink-0">
+              CPI: 8.87
+            </span>
+          </div>
+          <p class="font-mono text-xs text-slate-500 dark:text-slate-400 mb-4">2013 – 2017 · Andhra Pradesh, India</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Named <strong class="text-slate-900 dark:text-white font-semibold">ICON of CSE</strong> for the 2015–16 academic year. Served as SDCAC Overall Coordinator, and Event Organizer &amp; Web Nominee for Teckzite'15 (national-level technical festival).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. CORE SKILLS & TECHNICAL FOCUS
+         ====================================================================== -->
+    <section id="skills" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="mb-10 reveal">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Technical Focus</span>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">Core Skills</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Core Systems -->
+        <div class="glass-card rounded-2xl p-6 reveal">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-cyan-700 dark:text-cyan-400 font-semibold mb-4">Core Systems</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">C++</span>
+            <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Database Internals</span>
+            <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">SQL Server &amp; Azure SQL</span>
+            <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">T-SQL</span>
+            <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Query Optimization</span>
+          </div>
+        </div>
+
+        <!-- Cloud & Scale -->
+        <div class="glass-card rounded-2xl p-6 reveal">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-sky-700 dark:text-sky-400 font-semibold mb-4">Cloud &amp; Scale</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Hyperscale Databases</span>
+            <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Distributed Systems</span>
+            <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Performance Engineering</span>
+            <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Data Migrations</span>
+            <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Apache Spark</span>
+          </div>
+        </div>
+
+        <!-- Modern & Hobby -->
+        <div class="glass-card rounded-2xl p-6 reveal">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-indigo-700 dark:text-indigo-400 font-semibold mb-4">Modern &amp; Hobby</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">AI Agents &amp; Workflows</span>
+            <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Android Development</span>
+            <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">System Design</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. CONTACT & FOOTER
+         ====================================================================== -->
+    <footer id="contact" class="py-16 sm:py-24 scroll-mt-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="glass-card rounded-3xl p-8 sm:p-10 text-center max-w-3xl mx-auto reveal">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Connect</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">Get in Touch</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3 max-w-lg mx-auto">
+          Always happy to connect on database internals, cloud infrastructure, or independent software projects.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+          <!-- Direct Email Button -->
+          <a href="mailto:saiprasad.iitb@gmail.com"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-medium text-sm text-white bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 shadow-lg shadow-cyan-500/20 transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-10 6L2 7"></path>
+            </svg>
+            <span>saiprasad.iitb@gmail.com</span>
+          </a>
+
+          <!-- Copy Email Button -->
+          <button id="copy-email-btn" type="button"
+            class="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-medium text-sm text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-cyan-500/50 transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4 text-cyan-600 dark:text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy Email</span>
+          </button>
+
+          <!-- TODO: Replace href="#" below with your exact LinkedIn profile URL (e.g., https://www.linkedin.com/in/your-handle/) -->
+          <a href="https://www.linkedin.com/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-medium text-sm text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-cyan-500/50 transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4 text-sky-600 dark:text-sky-400" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <!-- Cove Google Play Link -->
+          <a href="https://play.google.com/store/apps/details?id=app.cove.privatejournal"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-medium text-sm text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-emerald-500/50 transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4 text-emerald-500" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+            </svg>
+            <span>Cove on Play Store</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-slate-500 dark:text-slate-500 mt-10 font-mono">
+        © <span id="current-year"></span> Sai Prasad Kousika · Bengaluru, India
+      </p>
+    </footer>
+  </main>
+
+  <!-- Toast Notification (for Copy Email feedback) -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-medium shadow-xl flex items-center gap-2 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span>Email copied to clipboard</span>
+  </div>
+
+  <!-- ========================================================================
+       Embedded JavaScript: Animations, Canvas Network, Scroll Flow & UI
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Dynamic Footer Year
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 2. Dark / Light Theme Toggle (defaults to dark)
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      try {
+        const savedTheme = localStorage.getItem('spk-theme');
+        if (savedTheme === 'light') {
+          htmlEl.classList.remove('dark');
+        } else {
+          htmlEl.classList.add('dark');
+        }
+      } catch (_) {}
+
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = htmlEl.classList.toggle('dark');
+        try {
+          localStorage.setItem('spk-theme', isDark ? 'dark' : 'light');
+        } catch (_) {}
+      });
+
+      // 3. Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // 4. Scroll Progress Bar + Timeline Flow Line + Parallax Icons + Active Nav
+      const scrollProgress = document.getElementById('scroll-progress');
+      const timelineContainer = document.getElementById('timeline-container');
+      const timelineProgress = document.getElementById('timeline-progress');
+      const floatingIcons = document.querySelectorAll('.floating-icon');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = Array.from(document.querySelectorAll('section[id], footer[id]'));
+
+      let mouseX = 0;
+      let mouseY = 0;
+
+      if (!prefersReducedMotion) {
+        window.addEventListener('mousemove', (e) => {
+          mouseX = (e.clientX / window.innerWidth - 0.5) * 24;
+          mouseY = (e.clientY / window.innerHeight - 0.5) * 24;
+        }, { passive: true });
+      }
+
+      function updateOnScroll() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        scrollProgress.style.width = progress + '%';
+
+        // Update Timeline Vertical Flow Line
+        if (timelineContainer && timelineProgress) {
+          const rect = timelineContainer.getBoundingClientRect();
+          const triggerPoint = window.innerHeight * 0.65;
+          const filled = Math.min(rect.height, Math.max(0, triggerPoint - rect.top));
+          timelineProgress.style.height = filled + 'px';
+        }
+
+        // Parallax Floating Icons
+        if (!prefersReducedMotion) {
+          floatingIcons.forEach((icon) => {
+            const speed = parseFloat(icon.dataset.speed) || 0.2;
+            const yOffset = -(scrollTop * speed);
+            icon.style.transform = `translate3d(${mouseX * speed}px, ${yOffset + mouseY * speed}px, 0)`;
+          });
+        }
+
+        // Active Navigation Indicator
+        let currentId = '';
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 140;
+          if (scrollTop >= top) currentId = sec.id;
+        });
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+        });
+      }
+
+      window.addEventListener('scroll', updateOnScroll, { passive: true });
+      window.addEventListener('resize', updateOnScroll, { passive: true });
+      updateOnScroll();
+
+      // 5. IntersectionObserver for Scroll Reveal & Animated Counters
+      const revealEls = document.querySelectorAll('.reveal');
+      const counterEls = document.querySelectorAll('.counter');
+
+      function animateCounter(el) {
+        if (el.dataset.animated) return;
+        el.dataset.animated = 'true';
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || '';
+        const useComma = el.dataset.comma === 'true';
+
+        if (prefersReducedMotion) {
+          el.textContent = (useComma ? target.toLocaleString() : target) + suffix;
+          return;
+        }
+
+        const duration = 1200;
+        const start = performance.now();
+        function step(now) {
+          const elapsed = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - elapsed, 3);
+          const current = Math.round(target * eased);
+          el.textContent = (useComma ? current.toLocaleString() : current) + suffix;
+          if (elapsed < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealEls.forEach((el) => revealObserver.observe(el));
+
+        const counterObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              counterObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.3 });
+
+        counterEls.forEach((el) => counterObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+        counterEls.forEach(animateCounter);
+      }
+
+      // 6. Interactive Cove 30-Day Heatmap & Mood Preview
+      const heatmapEl = document.getElementById('cove-heatmap');
+      const streakEl = document.getElementById('heatmap-streak');
+      const initialPattern = [
+        1, 1, 1, 0, 1, 1, 1, 1, 0, 1,
+        1, 1, 1, 1, 1, 0, 1, 1, 1, 1,
+        0, 1, 1, 1, 1, 1, 0, 1, 1, 1
+      ];
+
+      function updateStreakCount() {
+        const activeCount = initialPattern.reduce((sum, v) => sum + v, 0);
+        if (streakEl) streakEl.textContent = `${activeCount}/30 days`;
+      }
+
+      if (heatmapEl) {
+        initialPattern.forEach((val, idx) => {
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.setAttribute('aria-label', `Day ${idx + 1}`);
+          cell.className = 'w-full aspect-square rounded-[4px] transition-all duration-200 hover:scale-110 ' +
+            (val ? 'bg-emerald-400/85 shadow-sm shadow-emerald-500/30' : 'bg-slate-800');
+          cell.addEventListener('click', () => {
+            initialPattern[idx] = initialPattern[idx] ? 0 : 1;
+            cell.className = 'w-full aspect-square rounded-[4px] transition-all duration-200 hover:scale-110 ' +
+              (initialPattern[idx] ? 'bg-emerald-400/85 shadow-sm shadow-emerald-500/30' : 'bg-slate-800');
+            updateStreakCount();
+          });
+          heatmapEl.appendChild(cell);
+        });
+        updateStreakCount();
+      }
+
+      const moodLabel = document.getElementById('mockup-mood-label');
+      const moodBtns = document.querySelectorAll('.mood-btn');
+      moodBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          moodBtns.forEach((b) => {
+            b.className = 'mood-btn px-2 py-0.5 rounded-md text-[10px] bg-slate-800 text-slate-400 border border-transparent hover:border-slate-700 transition-colors';
+          });
+          btn.className = 'mood-btn px-2 py-0.5 rounded-md text-[10px] bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition-colors';
+          if (moodLabel) moodLabel.textContent = btn.dataset.mood;
+        });
+      });
+
+      // 7. Achievements Category Filter
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const achievementCards = document.querySelectorAll('.achievement-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            b.classList.remove('active', 'bg-white', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+            b.classList.add('text-slate-600', 'dark:text-slate-400');
+          });
+          btn.classList.add('active', 'bg-white', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-400');
+
+          achievementCards.forEach((card) => {
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.style.display = match ? '' : 'none';
+          });
+        });
+      });
+
+      // 8. Copy Email to Clipboard with Toast Feedback
+      const copyBtn = document.getElementById('copy-email-btn');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast() {
+        toastEl.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        }, 2400);
+      }
+
+      copyBtn.addEventListener('click', () => {
+        const email = 'saiprasad.iitb@gmail.com';
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = email;
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast();
+        } catch (_) {
+          showToast();
+        }
+      });
+
+      // 9. Animated Background Canvas Network (Subtle Flow Lines & Particles)
+      const canvas = document.getElementById('bg-canvas');
+      if (canvas && !prefersReducedMotion) {
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let particles = [];
+        const pointer = { x: -9999, y: -9999 };
+
+        function resizeCanvas() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+          const count = Math.min(48, Math.max(18, Math.floor((width * height) / 34000)));
+          particles = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            r: Math.random() * 1.6 + 1.1,
+          }));
+        }
+
+        window.addEventListener('mousemove', (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+        }, { passive: true });
+
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+        resizeCanvas();
+
+        function drawNetwork() {
+          ctx.clearRect(0, 0, width, height);
+          const isDark = htmlEl.classList.contains('dark');
+          const dotColor = isDark ? 'rgba(56, 189, 248, 0.35)' : 'rgba(14, 116, 144, 0.25)';
+          const lineBase = isDark ? 'rgba(56, 189, 248,' : 'rgba(79, 70, 229,';
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = dotColor;
+            ctx.fill();
+
+            // Connect nearby nodes
+            for (let j = i + 1; j < particles.length; j++) {
+              const p2 = particles[j];
+              const dx = p.x - p2.x;
+              const dy = p.y - p2.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 145) {
+                const alpha = (1 - dist / 145) * (isDark ? 0.14 : 0.1);
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.strokeStyle = `${lineBase} ${alpha.toFixed(3)})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+
+            // Subtle cursor connection
+            const mdx = p.x - pointer.x;
+            const mdy = p.y - pointer.y;
+            const mdist = Math.hypot(mdx, mdy);
+            if (mdist < 160) {
+              const alpha = (1 - mdist / 160) * 0.22;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.strokeStyle = `${lineBase} ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+
+          requestAnimationFrame(drawNetwork);
+        }
+
+        window.addEventListener('load', () => {
+          requestAnimationFrame(drawNetwork);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
